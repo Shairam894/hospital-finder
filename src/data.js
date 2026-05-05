@@ -2,7 +2,10 @@ export const diseases = [
   'Fever',
   'Headache',
   'Eye Pain',
-  'Ear Pain'
+  'Ear Pain',
+  'Skin Disease',
+  'Eye Disease',
+  'Digestive Issue'
 ];
 
 export const hospitals = [
@@ -10,31 +13,31 @@ export const hospitals = [
     id: 1,
     name: 'City General Hospital',
     location: 'Cross cut road, Coimbatore',
-    diseases: ['Fever', 'Headache']
+    diseases: ['Fever', 'Headache', 'Skin Disease', 'Digestive Issue']
   },
   {
     id: 2,
     name: 'Green Health Medical Center',
     location: 'Sai baba Colony, Coimbatore',
-    diseases: ['Eye Pain', 'Headache']
+    diseases: ['Eye Pain', 'Headache', 'Eye Disease']
   },
   {
     id: 3,
     name: 'Sunrise Healthcare',
     location: 'GD Bridge, Coimbatore',
-    diseases: ['Fever', 'Ear Pain']
+    diseases: ['Fever', 'Ear Pain', 'Skin Disease']
   },
   {
     id: 4,
     name: 'Metro Health Clinic',
     location: 'Race Corse, Coimbatore',
-    diseases: ['Headache', 'Ear Pain']
+    diseases: ['Headache', 'Ear Pain', 'Digestive Issue']
   },
   {
     id: 5,
     name: 'Vision Care Center',
     location: 'Cross cut road, Coimbatore',
-    diseases: ['Eye Pain']
+    diseases: ['Eye Pain', 'Eye Disease']
   },
   {
     id: 6,

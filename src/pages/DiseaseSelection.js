@@ -23,11 +23,11 @@ function DiseaseSelection() {
       <div className="container">
         <div className="card">
           <h2>What are you experiencing?</h2>
-          
+
           <div className="form-group">
             <label>Select Disease:</label>
-            <select 
-              value={selectedDisease} 
+            <select
+              value={selectedDisease}
               onChange={(e) => setSelectedDisease(e.target.value)}
             >
               <option value="">-- Choose a disease --</option>

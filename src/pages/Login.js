@@ -1,36 +1,65 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
 
+const loginOptions = [
+  {
+    role: 'User',
+    path: '/user-login',
+    icon: '👤',
+    desc: 'Book & manage your appointments',
+    color: '#3498db',
+  },
+  {
+    role: 'Admin',
+    path: '/admin-login',
+    icon: '🛡️',
+    desc: 'Manage hospitals & system settings',
+    color: '#8e44ad',
+  },
+  {
+    role: 'Hospital',
+    path: '/hospital-login',
+    icon: '🏥',
+    desc: 'Manage doctors & schedules',
+    color: '#27ae60',
+  },
+];
+
 function Login() {
   const navigate = useNavigate();
 
   return (
-    <div>
-      <div className="header">
-        <h1>Disease-Based Multi-Hospital Appointment Finder</h1>
-        <p>Please select your login type</p>
+    <div className="login-page">
+      <div className="login-hero">
+        <div className="login-hero-icon">🏨</div>
+        <h1>MediFind</h1>
+        <p>Disease-Based Multi-Hospital Appointment Finder</p>
       </div>
 
-      <div className="container">
-        <div className="card login-card">
-          <h2>Login As</h2>
-          
-          <div className="login-buttons">
-            <button className="btn btn-primary" onClick={() => navigate('/user-login')}>
-              User Login
-            </button>
-            <button className="btn btn-primary" onClick={() => navigate('/admin-login')}>
-              Admin Login
-            </button>
-            <button className="btn btn-primary" onClick={() => navigate('/hospital-login')}>
-              Hospital Login
-            </button>
-          </div>
+      <div className="login-wrapper">
+        <h2 className="login-title">Welcome Back</h2>
+        <p className="login-subtitle">Select your portal to continue</p>
 
-          <div style={{ marginTop: '20px', textAlign: 'center' }}>
-            <p>Don't have an account? <span style={{ color: '#3498db', cursor: 'pointer', textDecoration: 'underline' }} onClick={() => navigate('/register')}>Register here</span></p>
-          </div>
+        <div className="login-role-grid">
+          {loginOptions.map(({ role, path, icon, desc, color }) => (
+            <button
+              key={role}
+              className="login-role-card"
+              style={{ '--role-color': color }}
+              onClick={() => navigate(path)}
+            >
+              <span className="role-icon">{icon}</span>
+              <span className="role-name">{role} Login</span>
+              <span className="role-desc">{desc}</span>
+              <span className="role-arrow">→</span>
+            </button>
+          ))}
         </div>
+
+        <p className="login-register">
+          New here?{' '}
+          <span onClick={() => navigate('/register')}>Create an account</span>
+        </p>
       </div>
     </div>
   );
